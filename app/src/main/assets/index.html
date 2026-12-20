@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>مهندسی زندگی</title>
+<style>
+:root{color-scheme:dark;--bg:#101114;--panel:#191b20;--panel2:#22252c;--line:#30343d;--text:#f2f0eb;--muted:#a3a6ae;--gold:#d5ad62;--green:#73bd91;--red:#d77d7d;--blue:#8ba9dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;line-height:1.75}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:780px;margin:auto;padding:18px 15px 95px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font-size:21px;font-weight:800}.sub{color:var(--muted);font-size:11px}
+.iconbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:8px 12px}
+.btn.primary{background:var(--gold);color:#171717;border-color:var(--gold);font-weight:bold}.btn.danger{color:var(--red)}.btn.success{color:var(--green)}
+h1{font-size:24px;margin:6px 0 3px}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0}.muted{color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#29251e,#191b20 65%);border:1px solid #55462d;border-radius:19px;padding:16px;margin:16px 0}
+.hero strong{color:var(--gold);font-size:25px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.stat,.card,.section{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:19px;color:var(--gold)}.stat span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.area{min-height:120px;text-align:right;display:flex;flex-direction:column;gap:5px}
+.area .emoji{font-size:23px}.area b{font-size:14px}.area small{color:var(--muted)}.progress{height:5px;background:#343841;border-radius:9px;overflow:hidden;margin-top:auto}.progress i{display:block;height:100%;background:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+.back{color:var(--gold);background:none;border:0;padding:0 0 9px}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0}
+.tab{border:1px solid var(--line);border-radius:11px;background:var(--panel);color:var(--muted);padding:9px 3px;font-size:11px}.tab.active{border-color:var(--gold);color:var(--gold);background:#29251e}
+.item{border:1px solid var(--line);background:var(--panel);border-radius:13px;padding:12px;margin:8px 0}.item p{margin:5px 0;color:var(--muted);font-size:12px;white-space:pre-wrap}
+.item.done{opacity:.68}.item.done .itemtitle{text-decoration:line-through}.tag{font-size:10px;color:var(--gold);border:1px solid #685637;border-radius:20px;padding:2px 8px;white-space:nowrap}
+.tag.red{color:var(--red);border-color:#714343}.tag.green{color:var(--green);border-color:#355d45}
+.field{display:flex;flex-direction:column;gap:4px;margin:9px 0}.field label{font-size:12px;color:var(--muted)}
+input,textarea,select{width:100%;background:#111318;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;outline:none}
+textarea{min-height:70px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.hidden{display:none!important}
+.footer{position:fixed;bottom:0;left:0;right:0;background:#111318ed;border-top:1px solid var(--line);padding:9px max(12px,calc((100vw - 748px)/2));display:flex;justify-content:space-around;backdrop-filter:blur(12px);z-index:4}
+.footer button{border:0;background:none;color:var(--muted);font-size:11px}.footer button.active{color:var(--gold)}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;padding:10px;z-index:6}.sheet{width:min(100%,620px);background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:75px;left:50%;transform:translateX(-50%);background:#30343d;padding:8px 15px;border-radius:20px;font-size:12px;z-index:9;max-width:90vw}
+.small{font-size:11px;color:var(--muted)}.metric{font-size:22px;color:var(--gold);font-weight:bold}.divider{height:1px;background:var(--line);margin:10px 0}
+@media(min-width:620px){.modal{align-items:center}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><div class="brand">مهندسی زندگی</div><div class="sub">LIFE ENGINEERING · نسخه آزمایشی ۲</div></div><button class="iconbtn" onclick="backup()">⇧ پشتیبان</button></header>
+<div id="view"></div>
+</main>
+<nav class="footer">
+<button id="navHome" class="active" onclick="home()">⌂<br>خانه</button>
+<button id="navDash" onclick="dashboard()">▥<br>ارزیابی</button>
+<button id="navReport" onclick="reports()">◷<br>گزارش‌ها</button>
+<button id="navBackup" onclick="backup()">⇧<br>پشتیبان</button>
+</nav>
+<div id="modal" class="modal hidden" onclick="if(event.target===this)closeModal()"><div class="sheet" id="sheet"></div></div>
+<script>
+const KEY='life-engineering-v2';
+let db=load(),current=null,tab='goals';
+const defaults=[['سلامت جسمانی','💪'],['سلامت روان','🧠'],['خانواده و روابط','♥'],['شغل و حرفه','💼'],['اقتصاد و دارایی','◈'],['یادگیری و دانش','📚'],['رشد درونی','✦'],['تفریح و طبیعت','🏔']];
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||JSON.parse(localStorage.getItem('life-engineering-v1'))||{areas:[]}}catch{return{areas:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function dateISO(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function fmt(d){if(!d)return 'بدون تاریخ';try{return new Date(d+'T00:00:00').toLocaleDateString('fa-IR')}catch{return d}}
+function normalize(){
+ if(!Array.isArray(db.areas))db.areas=[];
+ db.areas.forEach(a=>{['goals','current','future','rules'].forEach(k=>{if(!Array.isArray(a[k]))a[k]=[]});if(!Array.isArray(a.ruleEvents))a.ruleEvents=[];a.current.forEach(x=>{if(!Array.isArray(x.history))x.history=[];if(x.done&&!x.completedAt)x.completedAt=dateISO()})});
+}
+normalize();
+if(!db.areas.length){db.areas=defaults.map(([name,emoji])=>({id:id(),name,emoji,desc:'',goals:[],current:[],future:[],rules:[],ruleEvents:[]}));save()}
+function setNav(n){document.querySelectorAll('.footer button').forEach((b,i)=>b.classList.toggle('active',i===n))}
+function allTasks(){return db.areas.flatMap(a=>a.current.map(t=>({...t,areaName:a.name,areaId:a.id})))}
+function progress(a){let tasks=a.current.length;return tasks?Math.round(a.current.filter(t=>t.done).length/tasks*100):0}
+function home(){
+ current=null;setNav(0);
+ let tasks=allTasks(),done=tasks.filter(t=>t.done).length,over=tasks.filter(t=>!t.done&&t.due&&t.due<dateISO()).length;
+ document.getElementById('view').innerHTML=`<div class="row"><div><h1>نقشه زندگی من</h1><div class="muted">زندگی را آگاهانه طراحی کن؛ پیوسته بساز و اصلاح کن.</div></div><button class="btn primary" onclick="areaForm()">＋ حوزه جدید</button></div>
+ <div class="hero"><div class="muted">سیستم مدیریت زندگی</div><strong>${db.areas.length}</strong> <span>حوزه تعریف‌شده</span><div class="muted">${tasks.length} اقدام فعلی · ${done} انجام‌شده · ${over} عقب‌افتاده</div></div>
+ <div class="row"><h2>حوزه‌های زندگی</h2><span class="muted">برای ورود انتخاب کن</span></div>
+ <div class="grid">${db.areas.map(a=>`<button class="card area" onclick="openArea('${a.id}')"><span class="emoji">${esc(a.emoji||'◈')}</span><b>${esc(a.name)}</b><small>${a.goals.length} هدف · ${a.current.length} اقدام · ${a.ruleEvents.length} تخلف ثبت‌شده</small><div class="progress"><i style="width:${progress(a)}%"></i></div></button>`).join('')}</div>`;
+}
+function openArea(i){current=db.areas.find(a=>a.id===i);tab='goals';renderArea();setNav(-1)}
+function renderArea(){
+ let a=current,labels={goals:'اهداف',current:'اقدامات فعلی',future:'اقدامات آینده',rules:'قوانین'};
+ document.getElementById('view').innerHTML=`<button class="back" onclick="home()">← بازگشت به حوزه‌ها</button>
+ <div class="row"><div><h1>${esc(a.emoji)} ${esc(a.name)}</h1><div class="muted">${esc(a.desc||'برای این حوزه توضیحی ثبت نشده است.')}</div></div><button class="iconbtn" onclick="areaForm('${a.id}')">✎</button></div>
+ <div class="tabs">${Object.keys(labels).map(k=>`<button class="tab ${tab===k?'active':''}" onclick="tab='${k}';renderArea()">${labels[k]}</button>`).join('')}</div>
+ <div class="row"><h2>${labels[tab]}</h2><button class="btn primary" onclick="itemForm('${tab}')">＋ افزودن</button></div>
+ ${tab==='rules'?`<div class="actions"><button class="btn" onclick="ruleLog()">＋ ثبت تخلف / پیامد</button><span class="small">${a.ruleEvents.length} مورد ثبت‌شده</span></div>`:''}
+ <div id="items">${a[tab].length?a[tab].map((x,i)=>itemHTML(x,i)).join(''):'<div class="empty">هنوز موردی ثبت نشده است.<br>اولین مورد را اضافه کن.</div>'}
+ ${tab==='rules'&&a.ruleEvents.length?`<div class="divider"></div><h3>سوابق تخطی از قوانین</h3>${a.ruleEvents.slice().reverse().map(e=>`<article class="item"><div class="row"><b>${esc(e.ruleTitle)}</b><span class="tag red">${fmt(e.date)}</span></div><p>علت: ${esc(e.reason||'ثبت نشده')}</p><p>پیامد: ${esc(e.consequence||'ثبت نشده')}</p></article>`).join('')}`:''}</div>`;
+}
+function itemHTML(x,i){
+ let due=x.due?`مهلت: ${fmt(x.due)}`:'بدون مهلت',freq=x.frequency||'بدون تکرار',prio=x.priority||'معمولی';
+ let overdue=tab==='current'&&!x.done&&x.due&&x.due<dateISO();
+ return `<article class="item ${x.done?'done':''}"><div class="row"><b class="itemtitle">${esc(x.title)}</b><span class="tag ${overdue?'red':x.done?'green':''}">${overdue?'عقب‌افتاده':x.done?'انجام‌شده':esc(prio)}</span></div>
+ ${x.body?`<p>${esc(x.body)}</p>`:''}
+ ${tab==='current'?`<p>${due} · تکرار: ${esc(freq)}</p>${x.done&&x.completedAt?`<p>آخرین انجام: ${fmt(x.completedAt)}</p>`:''}`:''}
+ ${tab==='rules'&&x.body?`<p>پیامد مورد انتظار: ${esc(x.meta||'تعریف نشده')}</p>`:''}
+ ${tab!=='current'&&x.meta?`<p>${esc(x.meta)}</p>`:''}
+ ${tab==='current'?`<div class="actions"><button class="btn ${x.done?'':'success'}" onclick="toggleDone(${i})">${x.done?'↶ بازگردانی':'✓ ثبت انجام'}</button><button class="btn" onclick="completeNow(${i})">＋ ثبت نوبت انجام</button></div>`:''}
+ <div class="actions"><button class="btn" onclick="itemForm('${tab}',${i})">ویرایش</button><button class="btn danger" onclick="removeItem('${tab}',${i})">حذف</button></div></article>`;
+}
+function areaForm(i){
+ let a=i?db.areas.find(x=>x.id===i):{name:'',emoji:'◈',desc:''};
+ showModal(`<h2>${i?'ویرایش حوزه':'ایجاد حوزه جدید'}</h2><div class="field"><label>نام حوزه</label><input id="aname" value="${esc(a.name)}" placeholder="مثلاً سلامت جسمانی"></div><div class="field"><label>نماد یا ایموجی</label><input id="aemoji" value="${esc(a.emoji)}" maxlength="4"></div><div class="field"><label>توضیحات</label><textarea id="adesc">${esc(a.desc)}</textarea></div><div class="actions"><button class="btn primary" onclick="saveArea('${i||''}')">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button>${i?`<button class="btn danger" onclick="deleteArea('${i}')">حذف حوزه</button>`:''}</div>`);
+}
+function saveArea(i){
+ let name=document.getElementById('aname').value.trim();if(!name)return toast('نام حوزه را وارد کن');
+ let data={name,emoji:document.getElementById('aemoji').value||'◈',desc:document.getElementById('adesc').value};
+ if(i)Object.assign(db.areas.find(x=>x.id===i),data);else db.areas.push({id:id(),...data,goals:[],current:[],future:[],rules:[],ruleEvents:[]});
+ save();closeModal();if(i){current=db.areas.find(x=>x.id===i);renderArea()}else home();
+}
+function deleteArea(i){if(confirm('این حوزه و تمام اطلاعات آن حذف شود؟')){db.areas=db.areas.filter(x=>x.id!==i);save();closeModal();home()}}
+function itemForm(k,i){
+ let x=i!==undefined?current[k][i]:{title:'',body:'',meta:'',done:false,due:'',frequency:'بدون تکرار',priority:'معمولی'};
+ let title={goals:'هدف',current:'اقدام فعلی',future:'اقدام آینده',rules:'قانون'}[k];
+ let extras=k==='current'?`<div class="two"><div class="field"><label>مهلت انجام</label><input id="idue" type="date" value="${esc(x.due||'')}"></div><div class="field"><label>تکرار</label><select id="ifrequency">${['بدون تکرار','روزانه','هفتگی','ماهانه'].map(v=>`<option ${x.frequency===v?'selected':''}>${v}</option>`).join('')}</select></div></div><div class="field"><label>اولویت</label><select id="ipriority">${['منخفض','معمولی','مهم','ضروری'].map(v=>`<option value="${v}" ${(x.priority||'معمولی')===v?'selected':''}>${v}</option>`).join('')}</select></div>`:
+ k==='rules'?`<div class="field"><label>پیامد منطقی و متناسب در صورت تخلف</label><input id="imeta" value="${esc(x.meta||'')}" placeholder="مثلاً بررسی علت و اصلاح برنامه"></div>`:
+ `<div class="field"><label>زمان‌بندی یا اولویت (اختیاری)</label><input id="imeta" value="${esc(x.meta||'')}" placeholder="مثلاً تا پایان سال، مهم"></div>`;
+ showModal(`<h2>${i===undefined?'افزودن':'ویرایش'} ${title}</h2><div class="field"><label>عنوان</label><input id="ititle" value="${esc(x.title)}" placeholder="عنوان را بنویس"></div><div class="field"><label>شرح و جزئیات</label><textarea id="ibody" placeholder="توضیحات، معیار موفقیت یا جزئیات...">${esc(x.body)}</textarea></div>${extras}<div class="actions"><button class="btn primary" onclick="saveItem('${k}',${i===undefined?'null':i})">ذخیره</button><button class="btn" onclick="closeModal()">انصراف</button></div>`);
+}
+function saveItem(k,i){
+ let title=document.getElementById('ititle').value.trim();if(!title)return toast('عنوان را وارد کن');
+ let old=i===null?{}:current[k][i],item={...old,title,body:document.getElementById('ibody').value};
+ if(k==='current'){item.due=document.getElementById('idue').value;item.frequency=document.getElementById('ifrequency').value;item.priority=document.getElementById('ipriority').value;item.history=old.history||[];item.done=!!old.done;item.completedAt=old.completedAt||''}
+ else item.meta=document.getElementById('imeta').value;
+ if(i===null)current[k].push(item);else current[k][i]=item;
+ save();closeModal();renderArea();
+}
+
+function removeItem(k,i){
+ if(confirm('این مورد حذف شود؟')){current[k].splice(i,1);save();renderArea()}
+}
+function toggleDone(i){
+ const x=current.current[i];x.done=!x.done;x.completedAt=x.done?dateISO():'';
+ if(x.done){x.history=x.history||[];x.history.push({date:dateISO(),at:new Date().toISOString()})}
+ save();renderArea();
+}
+function completeNow(i){
+ const x=current.current[i];x.history=x.history||[];x.history.push({date:dateISO(),at:new Date().toISOString()});
+ x.completedAt=dateISO();save();toast('نوبت انجام ثبت شد');renderArea();
+}
+function ruleLog(){
+ if(!current.rules.length){toast('ابتدا یک قانون تعریف کن');return}
+ showModal(`<h2>ثبت تخطی از قانون</h2>
+ <div class="field"><label>قانون</label><select id="rtitle">${current.rules.map((r,i)=>`<option value="${i}">${esc(r.title)}</option>`).join('')}</select></div>
+ <div class="field"><label>تاریخ</label><input id="rdate" type="date" value="${dateISO()}"></div>
+ <div class="field"><label>علت یا شرایط رخداد</label><textarea id="rreason"></textarea></div>
+ <div class="field"><label>پیامد یا اقدام اصلاحی</label><textarea id="rconsequence" placeholder="اقدامی متناسب برای اصلاح مسیر، نه تنبیه کورکورانه"></textarea></div>
+ <div class="actions"><button class="btn primary" onclick="saveRuleLog()">ثبت گزارش</button><button class="btn" onclick="closeModal()">انصراف</button></div>`);
+}
+function saveRuleLog(){
+ const idx=Number(document.getElementById('rtitle').value),rule=current.rules[idx];
+ current.ruleEvents.push({ruleTitle:rule?rule.title:'قانون',date:document.getElementById('rdate').value||dateISO(),reason:document.getElementById('rreason').value,consequence:document.getElementById('rconsequence').value});
+ save();closeModal();renderArea();toast('گزارش ثبت شد');
+}
+function dashboard(){
+ setNav(1);
+ const all=allTasks(),done=all.filter(x=>x.done).length,over=all.filter(x=>!x.done&&x.due&&x.due<dateISO()).length;
+ document.getElementById('view').innerHTML=`<h1>ارزیابی زندگی</h1><p class="muted">نمای کلی از اقدام‌های فعلی در تمام حوزه‌ها</p>
+ <div class="stats"><div class="stat"><b>${db.areas.length}</b><span>حوزه</span></div><div class="stat"><b>${all.length}</b><span>اقدام فعلی</span></div><div class="stat"><b>${all.length?Math.round(done/all.length*100):0}٪</b><span>تکمیل اقدامات</span></div></div>
+ <div class="stats"><div class="stat"><b>${done}</b><span>انجام‌شده</span></div><div class="stat"><b>${over}</b><span>عقب‌افتاده</span></div><div class="stat"><b>${db.areas.reduce((n,a)=>n+a.ruleEvents.length,0)}</b><span>گزارش تخطی</span></div></div>
+ <h2>وضعیت حوزه‌ها</h2>${db.areas.map(a=>`<div class="item"><div class="row"><b>${esc(a.emoji)} ${esc(a.name)}</b><b style="color:var(--gold)">${progress(a)}٪</b></div><div class="progress"><i style="width:${progress(a)}%"></i></div><p>${a.current.filter(x=>x.done).length} از ${a.current.length} اقدام انجام شده · ${a.goals.length} هدف · ${a.future.length} اقدام آینده</p></div>`).join('')}
+ <p class="muted">درصدها بر اساس اقدام‌های فعلی ثبت‌شده محاسبه می‌شوند؛ این شاخص، ارزیابی کامل کیفیت زندگی نیست.</p>`;
+}
+function reports(){
+ setNav(2);
+ const now=new Date(),start7=new Date(now);start7.setDate(now.getDate()-6);
+ const iso=d=>dateISO(d);
+ const events=db.areas.flatMap(a=>a.current.flatMap(t=>(t.history||[]).map(h=>({area:a.name,title:t.title,date:h.date}))));
+ const recent=events.filter(e=>e.date>=iso(start7)&&e.date<=dateISO()).sort((a,b)=>b.date.localeCompare(a.date));
+ const month=events.filter(e=>e.date&&e.date.slice(0,7)===dateISO().slice(0,7));
+ document.getElementById('view').innerHTML=`<h1>گزارش فعالیت</h1><p class="muted">مرور رفتارهای ثبت‌شده برای دیدن روند، نه قضاوت درباره خودت.</p>
+ <div class="stats"><div class="stat"><b>${recent.length}</b><span>ثبت انجام در ۷ روز اخیر</span></div><div class="stat"><b>${month.length}</b><span>ثبت انجام در ماه جاری</span></div><div class="stat"><b>${db.areas.reduce((n,a)=>n+a.ruleEvents.length,0)}</b><span>گزارش تخطی از قوانین</span></div></div>
+ <h2>فعالیت‌های هفت روز اخیر</h2>${recent.length?recent.map(e=>`<article class="item"><div class="row"><b>${esc(e.title)}</b><span class="tag">${fmt(e.date)}</span></div><p>${esc(e.area)}</p></article>`).join(''):'<div class="empty">در هفت روز اخیر فعالیتی ثبت نشده است.</div>'}`;
+}
+function backup(){
+ showModal(`<h2>پشتیبان‌گیری و بازیابی</h2><p class="muted">اطلاعات در حافظه داخلی برنامه ذخیره می‌شود. برای جلوگیری از دست رفتن اطلاعات، هر چند وقت یک‌بار نسخه پشتیبان بگیر.</p>
+ <div class="actions"><button class="btn primary" onclick="downloadBackup()">⇧ دریافت فایل پشتیبان</button>
+ <label class="btn">⇩ بازیابی فایل<input type="file" accept="application/json" hidden onchange="restoreBackup(event)"></label>
+ <button class="btn" onclick="closeModal()">بستن</button></div>`);
+}
+function downloadBackup(){
+ const content=JSON.stringify(db,null,2);
+ if(window.AndroidBridge&&AndroidBridge.exportBackup){AndroidBridge.exportBackup(content);toast('درخواست ذخیره پشتیبان ارسال شد');return}
+ const b=new Blob([content],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');
+ a.href=u;a.download='life-engineering-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('فایل پشتیبان آماده شد');
+}
+function restoreBackup(e){
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.areas))throw new Error('invalid');
+ if(confirm('اطلاعات فعلی با نسخه پشتیبان جایگزین شود؟')){db=d;normalize();save();closeModal();home();toast('بازیابی انجام شد')}}catch{toast('فایل پشتیبان معتبر نیست')}};
+ r.readAsText(f);
+}
+function showModal(html){document.getElementById('sheet').innerHTML=html;document.getElementById('modal').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function toast(s){const t=document.createElement('div');t.className='toast';t.textContent=s;document.body.append(t);setTimeout(()=>t.remove(),2200)}
+home();
+</script></body></html>
